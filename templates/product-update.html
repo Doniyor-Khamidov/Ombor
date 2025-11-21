@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %} Tahrirlash {% endblock %}
+{% block page %} {{ product.name }} {% endblock %}
+{% block content %}
+
+<!-- Modal body -->
+<form action="#" id="edit-product-form" method="post" style="margin: 25px;">
+    {% csrf_token %}
+    <label for="edit-product-name">Mahsulot nomi:</label>
+    <input type="text" name="name" value="{{ product.name }}" placeholder="Mahsulot nomi.." id="edit-product-name"
+           class="form-control" required>
+    <br>
+    <label for="edit-product-brand">Brend:</label>
+    <input type="text" name="brand" value="{{ product.brand }}"  placeholder="Brend nomi..."
+           id="edit-product-brand" class="form-control" required>
+    <br>
+    <label for="edit-product-price">Sotish narxi:</label>
+    <input type="number" name="price" value="{{ product.price }}" placeholder="Mahsulot narxi..."
+           id="edit-product-price" class="form-control">
+    <br>
+    <label for="edit-product-quantity">Mavjud({{product.unit}}):</label>
+    <input type="number" name="quantity" value="{{ product.quantity }}" placeholder="..{{ product.unit }} qoldi"
+           id="edit-product-quantity" class="form-control" required>
+    <br>
+     <label for="edit-product-unit">O'lchov:</label>
+    <input type="text" name="unit" value=" {{ product.unit }}" placeholder="kg, dona, .."
+           id="edit-product-unit" class="form-control" required>
+    <br>
+
+    <!-- Modal footer -->
+    <button type="submit" class="btn btn-success">Tasdiqlash</button>
+    <a href="{% url 'products' %}">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}
+

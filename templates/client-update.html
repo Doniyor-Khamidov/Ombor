@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Clientni tahrirlash{% endblock %}
+{% block page %}{{ client.name }}{% endblock %}
+{% block content %}
+
+<!-- Modal body -->
+<form action="" id="edit-client-form" method="post" style="margin: 25px;">
+    {% csrf_token %}
+
+    <label for="edit-client-name">Ism:</label>
+    <input type="text" name="name" value="{{ client.name }}" placeholder="Client ismi.."
+           id="edit-client-name" class="form-control" required>
+    <br>
+
+    <label for="edit-client-shop">Do‘kon nomi:</label>
+    <input type="text" name="shop_name" value="{{ client.shop_name }}" placeholder="Do‘kon nomi.."
+           id="edit-client-shop" class="form-control" required>
+    <br>
+
+    <label for="edit-client-phone">Telefon raqam:</label>
+    <input type="text" name="phone_number" value="{{ client.phone_number }}" placeholder="Telefon raqam.."
+           id="edit-client-phone" class="form-control" required>
+    <br>
+
+    <label for="edit-client-address">Manzil:</label>
+    <input type="text" name="address" value="{{ client.address }}" placeholder="Manzil..."
+           id="edit-client-address" class="form-control" required>
+    <br>
+
+    <label for="edit-client-debt">Qarz:</label>
+    <input type="number" name="debt" value="{{ client.debt }}" placeholder="Qarz summasi..."
+           id="edit-client-debt" class="form-control" required>
+    <br>
+
+    <!-- Modal footer -->
+    <button type="submit" class="btn btn-success">Tasdiqlash</button>
+    <a href="{% url 'clients' %}">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}

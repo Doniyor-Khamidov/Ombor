@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Savdoni o'chirish{% endblock %}
+{% block page %}{{ sale.product.name }}{% endblock %}
+
+{% block content %}
+
+<form action="" method="post" style="margin: 25px;">
+    {% csrf_token %}
+
+    <label for="delete-sale-product">Mahsulot:</label>
+    <input type="text" name="product" value="{{ sale.product.name }}" id="delete-sale-product" class="form-control" readonly>
+    <br>
+
+    <label for="delete-sale-client">Mijoz:</label>
+    <input type="text" name="client" value="{{ sale.client.name }}" id="delete-sale-client" class="form-control" readonly>
+    <br>
+
+    <label for="delete-sale-quantity">Miqdor:</label>
+    <input type="number" name="quantity" value="{{ sale.quantity }}" id="delete-sale-quantity" class="form-control" readonly>
+    <br>
+
+    <label for="delete-sale-total">Jami summa:</label>
+    <input type="text" name="total_price" value="{{ sale.total_price }}" id="delete-sale-total" class="form-control" readonly>
+    <br>
+
+    <label for="delete-sale-paid">To'landi:</label>
+    <input type="text" name="paid_price" value="{{ sale.paid_price }}" id="delete-sale-paid" class="form-control" readonly>
+    <br>
+
+    <label for="delete-sale-debt">Qoldi:</label>
+    <input type="text" name="debt_price" value="{{ sale.debt_price }}" id="delete-sale-debt" class="form-control" readonly>
+    <br>
+
+    <button type="submit" class="btn btn-danger">Savdoni o‘chirish</button>
+    <a href="{% url 'sales' %}">
+        <button type="button" class="btn btn-secondary">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}

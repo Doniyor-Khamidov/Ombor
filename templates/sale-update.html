@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Savdoni tahrirlash{% endblock %}
+{% block page %}{{ sale.product.name }}{% endblock %}
+
+{% block content %}
+
+<form action="#" id="edit-sale-form" method="post" style="margin: 25px;">
+    {% csrf_token %}
+
+    <label for="edit-sale-product">Mahsulot:</label>
+    <select name="product_id" id="edit-sale-product" class="form-control">
+        {% for product in products %}
+            <option value="{{ product.id }}" {% if product.id == sale.product.id %}selected{% endif %}>
+                {{ product.name }} {{ product.quantity }} {{ product.unit }}
+            </option>
+        {% endfor %}
+    </select>
+    <br>
+
+    <label for="edit-sale-client">Mijoz:</label>
+    <select name="client_id" id="edit-sale-client" class="form-control">
+        {% for client in clients %}
+            <option value="{{ client.id }}" {% if client.id == sale.client.id %}selected{% endif %}>
+                {{ client.name }} {{ client.shop_name }}
+            </option>
+        {% endfor %}
+    </select>
+    <br>
+
+    <label for="edit-sale-quantity">Miqdor:</label>
+    <input type="number" name="quantity" value="{{ sale.quantity }}" id="edit-sale-quantity" class="form-control" required>
+    <br>
+
+    <label for="edit-sale-total">Jami summa:</label>
+    <input type="text" name="total_price" value="{{ sale.total_price }}" id="edit-sale-total" class="form-control" required>
+    <br>
+
+    <label for="edit-sale-paid">To'landi:</label>
+    <input type="text" name="paid_price" value="{{ sale.paid_price }}" id="edit-sale-paid" class="form-control" required>
+    <br>
+
+    <label for="edit-sale-debt">Qoldi:</label>
+    <input type="text" name="debt_price" value="{{ sale.debt_price }}" id="edit-sale-debt" class="form-control" required>
+    <br>
+
+    <!-- Modal footer -->
+    <button type="submit" class="btn btn-success">Tasdiqlash</button>
+    <a href="{% url 'sales' %}">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}

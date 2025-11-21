@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %} Mahsulotni o'chirish {% endblock %}
+{% block page %} {{ product.name }} {% endblock %}
+
+{% block content %}
+
+<form action="#" method="post" style="margin: 25px;">
+    {% csrf_token %}
+
+    <label for="delete-product-name">Mahsulot nomi:</label>
+    <input type="text" name="name" value="{{ product.name }}" id="delete-product-name"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-product-brand">Brend:</label>
+    <input type="text" name="brand" value="{{ product.brand }}" id="delete-product-brand"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-product-price">Sotish narxi:</label>
+    <input type="number" name="price" value="{{ product.price }}" id="delete-product-price"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-product-quantity">Mavjud:{{ product.quantity }} {{ product.unit }}:</label>
+    <input type="number" name="quantity" value="{{ product.quantity }}" id="delete-product-quantity"
+           class="form-control" readonly>
+    <br>
+
+
+    <button type="submit" class="btn btn-danger">Mahsulotni o'chirish</button>
+    <a href="{% url 'products' %}">
+        <button type="button" class="btn btn-secondary">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}

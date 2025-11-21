@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Mijozni o'chirish{% endblock %}
+{% block page %}{{ client.name }}{% endblock %}
+
+{% block content %}
+
+<form action="" method="post" style="margin: 25px;">
+    {% csrf_token %}
+
+    <label for="delete-client-name">Ism:</label>
+    <input type="text" name="name" value="{{ client.name }}" id="delete-client-name"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-client-shop">Do‘kon nomi:</label>
+    <input type="text" name="shop_name" value="{{ client.shop_name }}" id="delete-client-shop"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-client-phone">Telefon raqam:</label>
+    <input type="text" name="phone_number" value="{{ client.phone_number }}" id="delete-client-phone"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-client-address">Manzil:</label>
+    <input type="text" name="address" value="{{ client.address }}" id="delete-client-address"
+           class="form-control" readonly>
+    <br>
+
+    <label for="delete-client-debt">Qarz:</label>
+    <input type="number" name="debt" value="{{ client.debt }}" id="delete-client-debt"
+           class="form-control" readonly>
+    <br>
+
+    <button type="submit" class="btn btn-danger">Mijozni o‘chirish</button>
+    <a href="{% url 'clients' %}">
+        <button type="button" class="btn btn-secondary">Bekor qilish</button>
+    </a>
+
+</form>
+
+{% endblock %}

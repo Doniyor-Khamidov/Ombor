@@ -10,6 +10,11 @@
             <div class="card-header border-0">
                 <div class="d-flex justify-content-between">
                   <button type="submit" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Kirim qo'shish</button>
+                  <form class="d-flex" method="get">
+                        <input type="search" name="search" class="form-control mr-2" value="{% if search %} {{search }} {% endif %}" placeholder="Qidirish ..">
+                        <button class="btn btn-secondary" type="submit">Qidirish</button>
+                    </form>
+
                 </div>
             </div>
             <div class="card-body">
@@ -30,14 +35,21 @@
                         {% for  import_product in import_products %}
                             <tr>
                                 <th scope="row">{{ forloop.counter }}</th>
-                                <td>{{ import_product.product.name }} {% if import_product.product.brand %} {{ import_product.product.brand }} - {% else %} Brendsiz {% endif %}</td>
-                                <td>{{ import_product.product.quantity }} {{ import_product.product.unit }}</td>
+                                <td>{{ import_product.product.name }} {% if import_product.product.brand %} {{ import_product.product.brand }}  {% else %} - Brendsiz {% endif %}</td>
+                                <td>{{ import_product.quantity }} - {{ import_product.product.unit }}</td>
                                 <td>{{ import_product.buy_price|floatformat:2  }}</td>
                                 <td>{{ import_product.total_price|floatformat:2  }}</td>
                                 <td>{{ import_product.created_at|date:"d.m.Y"}}</td>
                                 <td>{{ import_product.user.get_full_name }}</td>
-                                <td><a href="#"><button type="submit" class="btn btn-warning" data-toggle="modal">Tahrirlash</button></a>
-                                    <a href="#"><button type="submit" class="btn btn-danger" data-toggle="modal">O'chirish</button></a></td>
+                                <td>
+                                    <a href="{% url 'import_update' import_product.id %}">
+                                        <button type="submit" class="btn btn-warning">Tahrirlash</button>
+                                    </a>
+
+                                    <a href="{% url 'import_delete' import_product.id %}">
+                                        <button type="submit" class="btn btn-danger">O'chirish</button>
+                                    </a>
+                                </td>
                             </tr>
                         {% endfor %}
                     </tbody>

@@ -10,6 +10,10 @@
             <div class="card-header border-0">
                 <div class="d-flex justify-content-between">
                   <button type="submit" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Savdo qo'shish</button>
+                    <form class="d-flex" method="get">
+                        <input type="search" name="search" class="form-control mr-2" value="{% if search %} {{search }} {% endif %}" placeholder="Qidirish ..">
+                        <button class="btn btn-secondary" type="submit">Qidirish</button>
+                    </form>
                 </div>
             </div>
             <div class="card-body">
@@ -31,7 +35,7 @@
                         {% for  sale in sales %}
                             <tr>
                                 <th scope="row">{{ forloop.counter }}</th>
-                                <td>{{ sale.product.name }} {% if sale.product.brand %} {{ sale.product.brand }} - {% else %} Brendsiz {% endif %}</td>
+                                <td>{{ sale.product.name }} {% if sale.product.brand %} {{ sale.product.brand }}  {% else %} Brendsiz {% endif %}</td>
                                 <td>{{ sale.client.name }}</td>
                                 <td>{{ sale.product.quantity }}</td>
                                 <td>{{ sale.total_price|floatformat:2 }}</td>

@@ -10,6 +10,11 @@
             <div class="card-header border-0">
                 <div class="d-flex justify-content-between">
                   <button type="submit" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Mahsulot qo'shish</button>
+                  <form class="d-flex" method="get">
+                        <input type="search" name="search" class="form-control mr-2" value="{% if search %} {{search }} {% endif %}" placeholder="Qidirish ..">
+                        <button class="btn btn-secondary" type="submit">Qidirish</button>
+                  </form>
+
                 </div>
             </div>
             <div class="card-body">
@@ -31,7 +36,7 @@
                                 <th scope="row">{{ forloop.counter }}</th>
                                 <td>{{ product.name }}</td>
                                 <td>{{ product.name }}</td>
-                                <td>{% if product.importproduct_set.exist %} {{ product.importproduct_set.last.buy_price|floatformat:2}} (so'm) {% else %} Mavjud emas {% endif %} </td>
+                                <td>{% if product.importproduct_set.exists %} {{ product.importproduct_set.last.buy_price|floatformat:2}} (so'm) {% else %} Mavjud emas {% endif %} </td>
                                 <td>{{ product.price|floatformat:2 }}</td>
                                 <td>{{ product.quantity }} {{ product.unit }}</td>
                                 <td><a href="/products/{{ product.id }}/update/"><button type="submit" class="btn btn-warning" data-toggle="modal">Tahrirlash</button></a>

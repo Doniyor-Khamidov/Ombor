@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Kirimni o'chirish{% endblock %}
+{% block page %}Kirimni o'chirish{% endblock %}
+
+{% block content %}
+<div class="col-md-6 offset-md-3">
+    <div class="card card-danger mt-4">
+        <div class="card-header">
+            <h4 class="card-title">Diqqat! Kirimni o'chirish</h4>
+        </div>
+
+        <div class="card-body">
+            <p><strong>Mahsulot:</strong> {{ import_product.product.name }}</p>
+            <p><strong>Miqdor:</strong> {{ import_product.quantity }} {{ import_product.product.unit }}</p>
+            <p><strong>Sotib olish narxi:</strong> {{ import_product.buy_price|floatformat:2 }}</p>
+            <p><strong>Jami summa:</strong> {{ import_product.total_price|floatformat:2 }}</p>
+            <p><strong>Sana:</strong> {{ import_product.created_at|date:"d.m.Y" }}</p>
+            <p><strong>Xodim:</strong> {{ import_product.user.get_full_name }}</p>
+
+            <hr>
+
+            <p class="text-danger"><strong>Ushbu kirimni o'chirmoqchimisiz?</strong></p>
+        </div>
+
+        <form method="post" class="card-footer">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Ha, o'chirish</button>
+            <a href="{% url 'imports' %}" class="btn btn-secondary">Bekor qilish</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Kirimni tahrirlash{% endblock %}
+{% block page %}Kirimni tahrirlash{% endblock %}
+
+{% block content %}
+<div class="col-md-6 offset-md-3">
+    <div class="card card-dark mt-4">
+        <div class="card-header">
+            <h4 class="card-title">Kirim ma'lumotlarini tahrirlash</h4>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="card-body">
+                <label>Mahsulot:</label>
+                <input type="text" class="form-control" value="{{ import_product.product.name }}" disabled>
+
+                <br>
+
+                <label for="quantity">Miqdor:</label>
+                <input type="number" name="quantity" class="form-control" value="{{ import_product.quantity }}" required>
+
+                <br>
+
+                <label for="buy_price">Sotib olish narxi:</label>
+                <input type="text" name="buy_price" class="form-control" value="{{ import_product.buy_price }}" required>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">Saqlash</button>
+                <a href="{% url 'imports' %}" class="btn btn-secondary">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,8 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.db.models import ExpressionWrapper, F, FloatField
+from django.db.models import ExpressionWrapper, F, FloatField, Q
 from django.views import View
 from .models import *
 from django.contrib.auth.mixins import LoginRequiredMixin
+
+def home(request):
+    return redirect('sections')
 
 class SectionsView( LoginRequiredMixin,View):
     login_url = 'login'
@@ -20,15 +23,17 @@ class ProductView(LoginRequiredMixin ,View):
             )
         ).order_by('-total')
 
-        editedProductID = request.GET.get('editedProductID')
-        if editedProductID:
-            editedProduct = get_object_or_404(Product, pk=int(editedProductID))
-        else:
-            editedProduct = None
+        search = request.GET.get('search')
+        if search:
+            products = products.filter(
+                Q(name__icontains=search) |
+                Q(brand__icontains=search)
+
+            )
 
         context = {'products': products,
-                   'editedProductID':editedProduct,
                    'branch': request.user.branch,
+                   'search': search
                    }
 
         return render(request, 'products.html', context)
@@ -83,7 +88,14 @@ class ClientsView(LoginRequiredMixin,View):
     def get(self, request):
         clients = Client.objects.filter(branch=request.user.branch)
 
+        search = request.GET.get('search')
+        if search:
+            clients = clients.filter(
+                Q(name__icontains=search) |
+                Q(shop_name__icontains=search)
+            )
         context = {
+            'search': search,
             'clients': clients
         }
 

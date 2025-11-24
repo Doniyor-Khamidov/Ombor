@@ -1,8 +1,7 @@
-from django.contrib.auth.views import LogoutView
 from django.urls import path
-from .views import *
+from .views import LoginView, logout_view
 
 urlpatterns = [
     path('login/', LoginView.as_view(), name='login'),
-    path('logout/', logout, name='logout'),
+    path('logout/', logout_view, name='logout'),
 ]

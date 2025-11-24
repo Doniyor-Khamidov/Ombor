@@ -10,6 +10,11 @@
             <div class="card-header border-0">
                 <div class="d-flex justify-content-between">
                     <button type="submit" class="btn btn-primary" data-toggle="modal" data-target="#myModal">Mijoz qo'shish</button>
+                    <form class="d-flex" method="get">
+                        <input type="search" name="search" class="form-control mr-2"  value="{% if search %} {{search }} {% endif %}" placeholder="Qidirish ..">
+                        <button class="btn btn-secondary" type="submit">Qidirish</button>
+                    </form>
+
                 </div>
             </div>
             <div class="card-body">
